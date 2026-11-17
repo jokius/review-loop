@@ -176,7 +176,7 @@ Map the inventory onto the cycles in `reviewer-brief.md`:
 | 2 | adversarial | persona `adversarial-reviewer` |
 | 3 | claims audit | always done by hand |
 | 4 | data, migrations, reliability, deploy | personas `data-migration-reviewer`, `reliability-reviewer`, `deployment-verification-agent` |
-| 5 | simplicity | the skill `ponytail:ponytail-review`, persona `maintainability-reviewer` |
+| 5 | simplicity | the skill `ponytail:ponytail-review` run on `<BASE>...HEAD` (since ponytail 5 a full read-only quality review: keep its lean findings, treat the rest as extra cycle-1 input, ignore its own `Verdict:` line), persona `maintainability-reviewer` |
 
 Name in the brief only what the inventory has, and only read-only tools. A skill or agent that
 applies fixes (the built-in `simplify`, `code-review --fix`,
