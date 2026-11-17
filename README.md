@@ -85,7 +85,7 @@ Requirements:
 Optional companions:
 
 - [`compound-engineering`](https://github.com/EveryInc/compound-engineering-plugin) for
-  specialised reviewer agents;
+  its `ce-code-review` skill and reviewer personas;
 - [`ponytail`](https://github.com/DietrichGebert/ponytail) for `ponytail-review`;
 - [`team-swarm`](https://github.com/jokius/team-swarm) for dispatching fixes.
 

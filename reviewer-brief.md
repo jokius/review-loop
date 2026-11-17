@@ -71,8 +71,11 @@ When a cycle names agents, launch them all in **one** message so they run concur
 each one the same read-only rules, the Project rules section and the exact diff command. The
 coordinator listed only agents and skills that are installed here. If an `Agent` call still
 rejects a type as unknown, report it in the verdict instead of quietly reviewing without it. A
-slot may name a skill. Run it read-only, or have an agent run it. A cycle marked "by hand" is
-yours to do, along the angle described.
+slot may name a skill. Run it read-only, or have an agent run it. A slot may name a persona file
+(an absolute path to a `.md`): launch a fresh `general-purpose` agent, tell it to read that file
+and review the diff through it, and to report each finding as `file:line`, severity and a
+failure scenario in plain text, ignoring the file's own output-format section. A cycle marked
+"by hand" is yours to do, along the angle described.
 
 1. **Correctness and craft.** Logic errors and edge cases, maintainability, test quality, and
    adherence to the project rules. Agents: <CYCLE_1_AGENTS>

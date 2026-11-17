@@ -160,21 +160,30 @@ what is actually installed, not what a marketplace or a plugin's README advertis
 session started outside `<REPO>`, also look in `<REPO>/.claude/agents` and
 `<REPO>/.claude/skills`.
 
+`compound-engineering` 3.x is the exception: it ships no agent types (the
+`compound-engineering:review:*` agents existed only up to 2.x). Its reviewer personas are prompt
+files in `<CE>/skills/ce-code-review/references/personas/`, where `<CE>` is the plugin's
+`installPath`:
+`jq -r '.plugins["compound-engineering@compound-engineering-plugin"][0].installPath' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins/installed_plugins.json"`.
+List that directory. Write a persona into a cycle slot as its absolute path; `reviewer-brief.md`
+tells the reviewer how to run it.
+
 Map the inventory onto the cycles in `reviewer-brief.md`:
 
-| Cycle | Angle | Example, with `compound-engineering` and `ponytail` installed |
+| Cycle | Angle | Example, with `compound-engineering` 3.x and `ponytail` installed |
 |---|---|---|
-| 1 | correctness, maintainability, tests, project standards | `compound-engineering:review:ce-correctness-reviewer`, `…:ce-maintainability-reviewer`, `…:ce-testing-reviewer`, `…:ce-project-standards-reviewer` |
-| 2 | adversarial | `…:ce-adversarial-reviewer` |
+| 1 | correctness, maintainability, tests, project standards | the skill `compound-engineering:ce-code-review` with `mode:agent base:<BASE>`, run from `<REPO>`: a report-only JSON review that picks its own personas |
+| 2 | adversarial | persona `adversarial-reviewer` |
 | 3 | claims audit | always done by hand |
-| 4 | data, migrations, reliability, deploy | `…:ce-data-migrations-reviewer`, `…:ce-data-integrity-guardian`, `…:ce-data-migration-expert`, `…:ce-reliability-reviewer`, `…:ce-deployment-verification-agent` |
-| 5 | simplicity | `…:ce-code-simplicity-reviewer`, and the skill `ponytail:ponytail-review` |
+| 4 | data, migrations, reliability, deploy | personas `data-migration-reviewer`, `reliability-reviewer`, `deployment-verification-agent` |
+| 5 | simplicity | the skill `ponytail:ponytail-review`, persona `maintainability-reviewer` |
 
 Name in the brief only what the inventory has, and only read-only tools. A skill or agent that
-applies fixes (the built-in `simplify`, or `code-review --fix`) would edit the tree under your
-hands. The built-in `code-review` without `--fix` is a fair cycle-1 entry when no review plugin
-is installed. A cycle with nothing behind it is done by hand. Write that into its slot instead
-of leaving the reviewer to improvise.
+applies fixes (the built-in `simplify`, `code-review --fix`,
+`compound-engineering:ce-simplify-code`, or `ce-code-review` with `apply:local`) would edit the
+tree under your hands. The built-in `code-review` without `--fix` is a fair cycle-1 entry when
+no review plugin is installed. A cycle with nothing behind it is done by hand. Write that into
+its slot instead of leaving the reviewer to improvise.
 
 ### 3. Write the brief
 
